@@ -100,21 +100,21 @@ export default function Hero() {
               className="flex flex-col sm:flex-row items-center gap-3 pt-3 justify-center lg:justify-start"
             >
               <a
-                href="/CV-Yassine-Fathallah.pdf"
-                download
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-white text-sm font-medium rounded-2xl hover:bg-foreground/90 transition-all hover:shadow-lg hover:shadow-foreground/10 active:scale-95"
-              >
-                <Download className="w-4 h-4" />
-                Télécharger CV
-              </a>
-              <a
                 href="https://calendly.com/yassine-fath"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-foreground text-sm font-medium rounded-2xl border border-border/50 hover:border-primary/30 hover:text-primary transition-all active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-white text-sm font-medium rounded-2xl hover:bg-foreground/90 transition-all hover:shadow-lg hover:shadow-foreground/10 active:scale-95"
               >
                 <Calendar className="w-4 h-4" />
-                Planifier un appel
+                Discuter de votre besoin QA
+              </a>
+              <a
+                href="/CV-Yassine-Fathallah.pdf"
+                download
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-foreground text-sm font-medium rounded-2xl border border-border/50 hover:border-primary/30 hover:text-primary transition-all active:scale-95"
+              >
+                <Download className="w-4 h-4" />
+                Télécharger CV
               </a>
             </motion.div>
 

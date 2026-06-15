@@ -3,59 +3,67 @@
 import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import { Wrench, LineChart, Globe } from 'lucide-react'
+import Image from 'next/image'
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null)
 
   const competencies = [
     {
-      title: 'Automatisation',
-      subtitle: 'From Scratch',
+      title: 'Automatisation E2E & API',
+      subtitle: 'Frameworks sur mesure',
       icon: Wrench,
       gradient: 'from-blue-500 to-blue-600',
       bgLight: 'bg-blue-50',
       borderLight: 'border-blue-200/50',
       dotColor: 'bg-blue-500',
-      description: 'Expert en création de frameworks de test pour web et mobile.',
+      description: 'Création de frameworks de test fiables, maintenables et intégrés aux pipelines CI/CD.',
       items: [
-        'Frameworks Cypress, Playwright, Selenium, Appium',
-        'Migration WebDriver → Cypress',
-        'Smoke Tests & non-régression',
-        'Intégration CI/CD Jenkins, GitLab',
+        'Cypress, Playwright, Selenium, Appium',
+        'Tests web, API et mobile',
+        'Frameworks from scratch',
+        'Smoke tests & non-régression',
       ],
     },
     {
-      title: 'Stratégie',
-      subtitle: '& Pilotage',
+      title: 'Stratégie QA & Pilotage',
+      subtitle: 'Indicateurs & priorisation',
       icon: LineChart,
       gradient: 'from-violet-500 to-purple-600',
       bgLight: 'bg-violet-50',
       borderLight: 'border-violet-200/50',
       dotColor: 'bg-violet-500',
-      description: 'Structuration de stratégies de test et KPIs en environnements Agile.',
+      description: 'Structuration des campagnes de test, priorisation des risques et suivi des indicateurs qualité.',
       items: [
         'Plans de test Agile/Scrum',
-        'KPIs de couverture et qualité',
+        'KPI de couverture et qualité',
         'Gestion des anomalies',
-        'Campagnes fonctionnelles',
+        'Stratégie de non-régression',
       ],
     },
     {
-      title: 'Autonomie',
-      subtitle: 'Freelance',
+      title: 'Accompagnement d\'équipe',
+      subtitle: 'Coaching & intégration',
       icon: Globe,
       gradient: 'from-emerald-500 to-teal-600',
       bgLight: 'bg-emerald-50',
       borderLight: 'border-emerald-200/50',
       dotColor: 'bg-emerald-500',
-      description: '5 ans de freelance avec intégration rapide en équipes internationales.',
+      description: 'Intégration rapide dans les équipes produit, QA et développement pour améliorer les pratiques qualité.',
       items: [
-        'Intégration équipes internationales',
-        'Support technique & coaching',
-        'Reprises d\'environnements',
+        'Coaching QA/dev',
+        'Support technique',
+        'Reprise d\'environnements existants',
         'Méthodologie structurée',
       ],
     },
+  ]
+
+  const clients = [
+    { name: 'M6 Publicité', logo: '/logo/m6-publicity-logo.png' },
+    { name: 'Adobe Stock', logo: '/logo/adobe-stock-logo.png' },
+    { name: 'HUBSIDE', logo: '/logo/hubside-logo.png' },
+    { name: 'Weborama', logo: '/logo/weborama-logo.png' },
   ]
 
   return (
@@ -87,15 +95,19 @@ export default function About() {
             Qui suis-<span className="text-primary">je</span> ?
           </h2>
           
-          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-4xl">
+          <div className="max-w-4xl space-y-4">
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Ingénieur QA Automatisation avec{' '}
-              <span className="font-semibold text-foreground">11 ans d'expérience</span>
-              {' '}dont 5 en freelance. Spécialisé en automatisation E2E et fiabilisation des livraisons.
+              Freelance QA Automation senior, j'aide les équipes produit et tech à sécuriser leurs livraisons grâce à une stratégie de test claire, pragmatique et automatisée.
             </p>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Références :{' '}
-              <span className="font-medium text-foreground">M6 Publicité, Adobe Stock, HUBSIDE, Weborama, Availpro</span>.
+              J'interviens aussi bien pour auditer un existant, créer un framework de test from scratch, automatiser des parcours E2E/API, intégrer les tests dans une pipeline CI/CD ou renforcer une stratégie de non-régression.
+            </p>
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Avec plus de <span className="font-semibold text-foreground">11 ans d'expérience</span> sur des applications web, API et mobiles, j'ai accompagné des environnements exigeants comme{' '}
+              <span className="font-medium text-foreground">M6 Publicité, Adobe Stock, HUBSIDE, Weborama ou Availpro</span>.
+            </p>
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              <span className="font-semibold text-foreground">Mon objectif :</span> rendre la qualité mesurable, réduire les régressions et donner aux équipes un feedback rapide, fiable et exploitable.
             </p>
           </div>
         </motion.div>
@@ -149,29 +161,93 @@ export default function About() {
        {/* Transition de sortie vers la section suivante */}
         <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-32 bg-gradient-to-b from-white to-white pointer-events-none" />
 
-        {/* Clients banner */}
+        {/* Clients banner avec défilement horizontal */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="relative mt-12 sm:mt-16 lg:mt-20 text-center bg-white py-10 sm:py-14 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8"
+          className="relative mt-12 sm:mt-16 lg:mt-20 text-center bg-white py-10 sm:py-14"
         >
-          <p className="text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-5 font-medium tracking-wide uppercase">
+          <p className="text-xs sm:text-sm text-muted-foreground mb-8 sm:mb-10 font-medium tracking-wide uppercase">
             Ils m'ont fait confiance
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-8">
-            {['M6 Publicité', 'Adobe Stock', 'HUBSIDE', 'Weborama', 'Availpro'].map((client) => (
-              <span
-                key={client}
-                className="text-sm sm:text-base font-semibold text-muted-foreground/60 hover:text-foreground transition-colors cursor-default px-3 py-2"
-              >
-                {client}
-              </span>
-            ))}
+          
+          {/* Conteneur du défilement */}
+          <div className="relative w-full overflow-hidden">
+            {/* Gradient de fondu sur les bords */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10" />
+            
+            {/* Piste de défilement */}
+            <div className="flex gap-12 sm:gap-16 lg:gap-20 animate-scroll">
+              {/* Première série de logos */}
+              {clients.map((client) => (
+                <div
+                  key={client.name}
+                  className="relative group flex-shrink-0"
+                >
+                  <div className="relative h-8 sm:h-10 lg:h-12 w-auto flex items-center">
+                    <Image
+                      src={client.logo}
+                      alt={`Logo ${client.name}`}
+                      width={0}
+                      height={0}
+                      sizes="(max-width: 640px) 120px, (max-width: 1024px) 140px, 160px"
+                      className="h-full w-auto object-contain"
+                      style={{ width: 'auto' }}
+                    />
+                  </div>
+                  {/* Tooltip au survol */}
+                  <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                    {client.name}
+                  </span>
+                </div>
+              ))}
+              {/* Duplication pour l'effet infini */}
+              {clients.map((client) => (
+                <div
+                  key={`${client.name}-duplicate`}
+                  className="relative group flex-shrink-0"
+                  aria-hidden="true"
+                >
+                  <div className="relative h-8 sm:h-10 lg:h-12 w-auto flex items-center">
+                    <Image
+                      src={client.logo}
+                      alt={`Logo ${client.name}`}
+                      width={0}
+                      height={0}
+                      sizes="(max-width: 640px) 120px, (max-width: 1024px) 140px, 160px"
+                      className="h-full w-auto object-contain"
+                      style={{ width: 'auto' }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Styles pour l'animation de défilement */}
+      <style jsx>{`
+        @keyframes scroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        
+        .animate-scroll {
+          animation: scroll 20s linear infinite;
+        }
+        
+        .animate-scroll:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
     </section>
   )
 }
